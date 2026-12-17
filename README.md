@@ -142,6 +142,17 @@ D-Zelo is free software, released under the **[GNU General Public License v3.0](
 
 It builds on [youtubedl-android](https://github.com/JunkFood02/youtubedl-android) (GPL-3.0), [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and [FFmpeg](https://ffmpeg.org/) (LGPL/GPL).
 
+### Name and logo
+
+The GPL covers the code, not the brand. The **D-Zelo** name and logo belong to the project's author and are not licensed for use in other apps.
+
+As allowed by sections 7(c) and 7(e) of the GPL-3.0, if you publish your own build or a fork, you must:
+
+- give it a different name and icon, and don't present it as D-Zelo or as an official release;
+- change the application ID (`com.zelloD`), so it can't be mistaken for an update to the official app.
+
+Official builds are only published on [GitHub Releases](https://github.com/Torevar4X/D-zelo/releases) and [d-zelo.vercel.app](https://d-zelo.vercel.app), and are signed with the project's release key.
+
 <div align="center">
 <br>
 <img src="docs/images/icon.png" width="72" alt="D-Zelo icon">
