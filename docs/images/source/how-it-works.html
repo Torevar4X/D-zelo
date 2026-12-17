@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Rendered to ../how-it-works.png at 1280x380. See render.ps1 -->
+<style>
+  :root { --lime: #CCFF00; --ink: #0B0D0F; --card: #14171B; --line: #23282E; --text: #F4F6F8; --muted: #9AA3AD; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 380px; background: transparent; }
+  body { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  .frame { width: 1280px; height: 380px; border-radius: 28px; overflow: hidden; padding: 44px 64px;
+           background: radial-gradient(600px 300px at 50% 120%, rgba(204,255,0,.10), transparent 70%), var(--ink); }
+  h2 { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 26px; }
+  h2 span { color: var(--lime); }
+  .steps { display: flex; align-items: center; gap: 18px; }
+  .step { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; height: 200px; position: relative; }
+  .n { position: absolute; top: 20px; right: 22px; font-size: 56px; font-weight: 800; color: rgba(204,255,0,.14); line-height: 1; }
+  .ic { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px; background: var(--lime); }
+  .ic svg { width: 26px; height: 26px; stroke: #0B0D0F; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  p { font-size: 17px; color: var(--muted); line-height: 1.4; }
+  .arrow svg { width: 34px; height: 34px; stroke: var(--lime); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <h2>Three taps <span>from link to file</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
+        <h3>Paste or share a link</h3>
+        <p>Paste a URL, or share it to D&#8209;Zelo from any app.</p>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="step">
+        <div class="n">2</div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div>
+        <h3>Pick format &amp; quality</h3>
+        <p>Video or audio, 480p to 4K, playlist and subtitles.</p>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="step">
+        <div class="n">3</div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></div>
+        <h3>Download</h3>
+        <p>It runs in the background. The file is saved to your phone.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
