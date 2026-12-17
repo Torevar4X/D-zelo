@@ -1,0 +1,69 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 1. Horizontal speed lines on the left -->
+    <path
+        android:strokeWidth="5"
+        android:strokeColor="#CCFF00"
+        android:strokeLineCap="round"
+        android:pathData="M18,43 L32,43" />
+    <path
+        android:strokeWidth="5"
+        android:strokeColor="#CCFF00"
+        android:strokeLineCap="round"
+        android:pathData="M14,54 L36,54" />
+    <path
+        android:strokeWidth="5"
+        android:strokeColor="#CCFF00"
+        android:strokeLineCap="round"
+        android:pathData="M20,65 L32,65" />
+
+    <!-- 2. Outer 'D' shape with linear gradient -->
+    <path
+        android:pathData="M38,24 L65,24 C86,24 86,84 65,84 L38,84 L38,74 L43,74 L47,34 L38,34 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="85.0"
+                android:endY="84.0"
+                android:startX="38.0"
+                android:startY="24.0"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#CCFF00" />
+                <item android:offset="1.0" android:color="#66BB00" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3. Inner cut-out matching the dark background of the app/launcher -->
+    <path
+        android:fillColor="#0C0A1C"
+        android:pathData="M49,34 L62,34 C72,34 72,74 62,74 L49,74 Z" />
+
+    <!-- 4. Green download tray in the center hole -->
+    <path
+        android:strokeWidth="3.5"
+        android:strokeColor="#CCFF00"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M52,61 L52,66 L64,66 L64,61" />
+
+    <!-- 5. White download arrow pointing down -->
+    <!-- Stem -->
+    <path
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:pathData="M58,40 L58,56" />
+    <!-- V-tip -->
+    <path
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M53,51 L58,56 L63,51" />
+
+</vector>

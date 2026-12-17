@@ -1,0 +1,6 @@
+{
+  "name": "D-Zelo",
+  "description": "Extreme Audio & Videos Downloader",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

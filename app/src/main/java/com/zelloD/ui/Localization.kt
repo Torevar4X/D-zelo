@@ -1,0 +1,146 @@
+package com.zelloD.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+
+enum class AppLanguage(val code: String, val displayName: String) {
+    EN("en", "English"),
+    KU("ku", "Kurdî (Kurmancî)"),
+    AR("ar", "العربية")
+}
+
+object Localization {
+    private val translations = mapOf(
+        "en" to mapOf(
+            "app_subtitle" to "Extreme Audio & Videos Downloader",
+            "downloader_tab" to "Downloader",
+            "history_tab" to "History",
+            "settings_tab" to "Settings",
+            "placeholder_url" to "Enter video or audio link URL...",
+            "analyze_btn" to "Analyze Link",
+            "analyzing" to "Querying live extraction network...",
+            "format" to "Format",
+            "quality" to "Quality",
+            "playlist_batch" to "Playlist Batch",
+            "embed_subs" to "Embed Subtitles",
+            "start_download" to "Start Download",
+            "active_logs" to "Active Downloads & Logs",
+            "no_active_downloads" to "No active downloads currently",
+            "no_history_records" to "No history records found",
+            "clear_history" to "Clear All Records",
+            "clear_confirm" to "Are you sure you want to completely wipe out the extracted local log registry?",
+            "cancel" to "Cancel",
+            "clear" to "Clear",
+            "save_defaults" to "Save as Default Config",
+            "config_saved" to "Default configurations updated",
+            "language_selector" to "Language (Ziman)",
+            "active" to "active",
+            "back" to "Back",
+            "delete" to "Delete",
+            "eta" to "ETA",
+            "speed" to "Speed",
+            "congratulations" to "Download finished successfully",
+            "download_started" to "Download started!",
+            "fetching_metadata" to "Extracting stream metadata...",
+            "duration" to "Duration",
+            "views" to "Views",
+            "video_details" to "Video Stream Match",
+            "archive_title" to "Extraction Archive",
+            "archive_subtitle" to "All extracted contents",
+            "quick_config" to "Default Preferences",
+            "quick_config_desc" to "Configure default download format and quality preferences",
+            "error_empty" to "URL field cannot be empty",
+            "error_fetch" to "Failed analyzing link metadata"
+        ),
+        "ku" to mapOf(
+            "app_subtitle" to "Daxistina herî bihêz a Deng û Vîdyoyan",
+            "downloader_tab" to "Daxêner",
+            "history_tab" to "Dîrok",
+            "settings_tab" to "Sazkarî",
+            "placeholder_url" to "Zencîreya deng an vîdyoyê binivîse...",
+            "analyze_btn" to "Zencîrê Vekolîne",
+            "analyzing" to "Tora derxistinê ya zindî dipirse...",
+            "format" to "Format (Şêwe)",
+            "quality" to "Kalîtet",
+            "playlist_batch" to "Daxistina Hevdem (Playlist)",
+            "embed_subs" to "Binivîsê Bihewîne (Subtitles)",
+            "start_download" to "Daxistinê Destpê Bike",
+            "active_logs" to "Daxistinên Çalak & Têketin",
+            "no_active_downloads" to "Niha daxistineke çalak tune ye",
+            "no_history_records" to "Qeyda dîrokê nehate dîtin",
+            "clear_history" to "Hemû Qeydan Paqij Bike",
+            "clear_confirm" to "Tû bawer î ku dixwazî hemû arşîvên qeydkirî bi tevahî jê bibî?",
+            "cancel" to "Betal Bike",
+            "clear" to "Paqij Bike",
+            "save_defaults" to "Wekî Sazkariya Sereke Tomar Bike",
+            "config_saved" to "Sazkariyên sereke hatin nûkirin",
+            "language_selector" to "Ziman (Language)",
+            "active" to "çalak e",
+            "back" to "Vegere",
+            "delete" to "Jê Bibe",
+            "eta" to "Dem",
+            "speed" to "Lez",
+            "congratulations" to "Daxistin bi serkeftî bi dawî bû",
+            "download_started" to "Daxistin destpê kir!",
+            "fetching_metadata" to "Metadatayên herikînê tên derxistin...",
+            "duration" to "Dem",
+            "views" to "Temaşekirin",
+            "video_details" to "Lihevhatina Herikîna Vîdyoyê",
+            "archive_title" to "Arşîva Derxistinê",
+            "archive_subtitle" to "Naverokên hatine derxistin",
+            "quick_config" to "Vebijarkên Sereke",
+            "quick_config_desc" to "Format û kalîteya sereke ya daxistinê mînak bike",
+            "error_empty" to "Zeviya zencîrê nikare vala be",
+            "error_fetch" to "Vekolîna metadataya zencîrê bi ser neket"
+        ),
+        "ar" to mapOf(
+            "app_subtitle" to "تنزيل الصوت والفيديو الفائق",
+            "downloader_tab" to "التنزيل",
+            "history_tab" to "السجل",
+            "settings_tab" to "الإعدادات",
+            "placeholder_url" to "أدخل رابط الفيديو أو الصوت هنا...",
+            "analyze_btn" to "تحليل الرابط",
+            "analyzing" to "الاتصال بشبكة الاستخراج المباشرة...",
+            "format" to "الصيغة",
+            "quality" to "الجودة",
+            "playlist_batch" to "دفعة قائمة التشغيل",
+            "embed_subs" to "تضمين الترجمة",
+            "start_download" to "بدء التنزيل",
+            "active_logs" to "التنزيلات النشطة والسجلات",
+            "no_active_downloads" to "لا توجد تنزيلات نشطة حاليًا",
+            "no_history_records" to "لم يتم العثور على سجلات",
+            "clear_history" to "مسح السجل بالكامل",
+            "clear_confirm" to "هل أنت متأكد من رغبتك في مسح أرشيف السجلات المستخرجة بالكامل؟",
+            "cancel" to "إلغاء",
+            "clear" to "مسح",
+            "save_defaults" to "حفظ كإعدادات افتراضية",
+            "config_saved" to "تم تحديث الإعدادات الافتراضية",
+            "language_selector" to "اللغة (Language)",
+            "active" to "نشط",
+            "back" to "رجوع",
+            "delete" to "حذف",
+            "eta" to "الزمن المتبقي (ETA)",
+            "speed" to "السرعة",
+            "congratulations" to "تم اكتمال التنزيل بنجاح",
+            "download_started" to "بدأ التنزيل!",
+            "fetching_metadata" to "جاري استخراج بيانات البث...",
+            "duration" to "المدة",
+            "views" to "المشاهدات",
+            "video_details" to "تفاصيل البث",
+            "archive_title" to "أرشيف الاستخراج",
+            "archive_subtitle" to "كل المحتويات المستخرجة",
+            "quick_config" to "التفضيلات الافتراضية",
+            "quick_config_desc" to "قم بتكوين تنسيق التنزيل الافتراضي وتفضيلات الجودة",
+            "error_empty" to "لا يمكن أن يكون حقل الرابط فارغًا",
+            "error_fetch" to "فشل تحليل تفاصيل الرابط"
+        )
+    )
+
+    fun getString(languageCode: String, key: String, defaultValue: String = ""): String {
+        val langMap = translations[languageCode.lowercase()] ?: translations["en"]!!
+        return langMap[key] ?: defaultValue.ifEmpty { 
+            translations["en"]?.get(key) ?: key 
+        }
+    }
+}
