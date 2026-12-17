@@ -1,13 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Pick the language before first paint: ?lang= > saved choice > browser language > English -->
+  <script>
+    (function () {
+      var langs = ["en", "ku", "ar"], d = document.documentElement, l = null;
+      try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+      if (langs.indexOf(l) < 0) { try { l = localStorage.getItem("dzelo-lang"); } catch (e) {} }
+      if (langs.indexOf(l) < 0) {
+        var nav = navigator.languages || [navigator.language || ""];
+        for (var i = 0; i < nav.length && langs.indexOf(l) < 0; i++) {
+          var c = String(nav[i] || "").toLowerCase();
+          if (c.indexOf("ar") === 0) l = "ar";
+          else if (c.indexOf("ku") === 0 || c.indexOf("kmr") === 0) l = "ku";
+          else if (c.indexOf("en") === 0) l = "en";
+        }
+      }
+      if (langs.indexOf(l) < 0) l = "en";
+      d.lang = l;
+      d.dir = l === "ar" ? "rtl" : "ltr";
+      if (l !== "en") {
+        d.classList.add("i18n-pending");
+        setTimeout(function () { d.classList.remove("i18n-pending"); }, 1500);
+      }
+    })();
+  </script>
   <title>D-Zelo: Free Video &amp; Audio Downloader for Android</title>
   <meta name="description" content="D-Zelo is a free, open-source Android app that saves video and audio from thousands of sites. Up to 4K, MP3 and M4A, playlists and subtitles, with no ads and no tracking.">
   <meta name="theme-color" content="#0B0D0F">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://d-zelo.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://d-zelo.vercel.app/?lang=en">
+  <link rel="alternate" hreflang="ku" href="https://d-zelo.vercel.app/?lang=ku">
+  <link rel="alternate" hreflang="ar" href="https://d-zelo.vercel.app/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://d-zelo.vercel.app/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="D-Zelo">
@@ -15,18 +43,19 @@
   <meta property="og:description" content="Save video and audio from thousands of sites, up to 4K. Free, open source, no ads.">
   <meta property="og:url" content="https://d-zelo.vercel.app/">
   <meta property="og:image" content="https://d-zelo.vercel.app/assets/og-image.jpg">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.github.com" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script src="/i18n.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- SVG icon sprite (Lucide-style, 24px, stroke) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,21 +81,33 @@
 
   <header class="nav" id="top">
     <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="D-Zelo home">
+      <a class="brand" href="#top" aria-label="D-Zelo home" data-i18n-attr="aria-label:brand.aria">
         <img src="/assets/logo-192.png" width="36" height="36" alt="">
-        <span><span class="lime">D-</span>Zelo</span>
+        <bdi><span class="lime">D-</span>Zelo</bdi>
       </a>
       <nav aria-label="Main">
         <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
           <li><a href="https://github.com/Torevar4X/D-zelo" rel="noopener">GitHub</a></li>
         </ul>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#download">
+      <details class="lang-menu">
+        <summary aria-label="Language" data-i18n-attr="aria-label:lang.label">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span class="lang-current" aria-hidden="true">EN</span>
+          <svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
+        <ul class="lang-list">
+          <li><a href="?lang=en" hreflang="en" lang="en">English</a></li>
+          <li><a href="?lang=ku" hreflang="ku" lang="ku">Kurdî (Kurmancî)</a></li>
+          <li><a href="?lang=ar" hreflang="ar" lang="ar">العربية</a></li>
+        </ul>
+      </details>
+      <a class="btn btn-primary btn-sm nav-cta" href="#download">
         <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-        <span>Download</span>
+        <span data-i18n="nav.download">Download</span>
       </a>
     </div>
   </header>
@@ -76,28 +117,28 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free &amp; open source · Android</p>
-          <h1>Download any video or song. <span class="lime">Keep it forever.</span></h1>
-          <p class="lede">D-Zelo saves video and audio from thousands of sites straight to your phone, in up to 4K or as MP3. No ads, no account, no tracking.</p>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Free &amp; open source · Android</span></p>
+          <h1 data-i18n="hero.title">Download any video or song. <span class="lime">Keep it forever.</span></h1>
+          <p class="lede" data-i18n="hero.lede">D-Zelo saves video and audio from thousands of sites straight to your phone, in up to 4K or as MP3. No ads, no account, no tracking.</p>
 
           <div class="cta-row">
             <a class="btn btn-primary btn-lg" data-apk="recommended" href="https://github.com/Torevar4X/D-zelo/releases/latest/download/D-Zelo-arm64-v8a.apk">
               <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-              <span>Download for Android</span>
+              <span data-i18n="hero.cta">Download for Android</span>
             </a>
             <a class="btn btn-ghost btn-lg" href="https://github.com/Torevar4X/D-zelo" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-              <span>View source</span>
+              <span data-i18n="hero.source">View source</span>
             </a>
           </div>
           <p class="meta" aria-live="polite">
-            <span data-release="version">Latest version</span>
+            <span data-release="version" data-i18n="js.latest">Latest version</span>
             <span aria-hidden="true">·</span>
             <span data-release="size-recommended">APK</span>
             <span aria-hidden="true">·</span>
-            <span>Android 7.0+</span>
+            <bdi>Android 7.0+</bdi>
             <span aria-hidden="true">·</span>
-            <a href="#download">Other versions</a>
+            <a href="#download" data-i18n="hero.other">Other versions</a>
           </p>
         </div>
 
@@ -115,16 +156,16 @@
           </div>
           <div class="float-chip chip-a"><svg class="icon"><use href="#i-monitor"/></svg>4K</div>
           <div class="float-chip chip-b"><svg class="icon"><use href="#i-music"/></svg>MP3</div>
-          <div class="float-chip chip-c"><svg class="icon"><use href="#i-list"/></svg>Playlists</div>
+          <div class="float-chip chip-c"><svg class="icon"><use href="#i-list"/></svg><span data-i18n="hero.chipPlaylists">Playlists</span></div>
         </div>
       </div>
 
       <div class="container">
         <ul class="trust" aria-label="Highlights">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>No ads or trackers</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>GPL-3.0 open source</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No account needed</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>English · Kurdî · العربية</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="trust.ads">No ads or trackers</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="trust.oss">GPL-3.0 open source</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trust.account">No account needed</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>English · Kurdî · <bdi lang="ar">العربية</bdi></span></li>
         </ul>
       </div>
     </section>
@@ -133,51 +174,51 @@
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">Features</p>
-          <h2 id="features-title">Everything you need, <span class="lime">nothing you don't</span></h2>
-          <p class="section-sub">Powered by yt-dlp and FFmpeg, packed into a simple, fast Android app.</p>
+          <p class="kicker" data-i18n="features.kicker">Features</p>
+          <h2 id="features-title" data-i18n="features.title">Everything you need, <span class="lime">nothing you don't</span></h2>
+          <p class="section-sub" data-i18n="features.sub">Powered by yt-dlp and FFmpeg, packed into a simple, fast Android app.</p>
         </header>
 
         <ul class="features">
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></div>
-            <h3>Share to download</h3>
-            <p>In any app, tap Share and pick D&#8209;Zelo. The download starts right away.</p>
+            <h3 data-i18n="f1.t">Share to download</h3>
+            <p data-i18n="f1.d">In any app, tap Share and pick D&#8209;Zelo. The download starts right away.</p>
           </li>
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></div>
-            <h3>Up to 4K video</h3>
-            <p>MP4 or WEBM at 480p, 720p, 1080p, 1440p, 2160p, or the best available.</p>
+            <h3 data-i18n="f2.t">Up to 4K video</h3>
+            <p data-i18n="f2.d">MP4 or WEBM at 480p, 720p, 1080p, 1440p, 2160p, or the best available.</p>
           </li>
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></div>
-            <h3>Audio only</h3>
-            <p>Extract the soundtrack as MP3 or M4A, ready for any music player.</p>
+            <h3 data-i18n="f3.t">Audio only</h3>
+            <p data-i18n="f3.d">Extract the soundtrack as MP3 or M4A, ready for any music player.</p>
           </li>
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></div>
-            <h3>Whole playlists</h3>
-            <p>Batch-download an entire playlist in one go.</p>
+            <h3 data-i18n="f4.t">Whole playlists</h3>
+            <p data-i18n="f4.d">Batch-download an entire playlist in one go.</p>
           </li>
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-captions"/></svg></div>
-            <h3>Embedded subtitles</h3>
-            <p>Keep captions inside the video file.</p>
+            <h3 data-i18n="f5.t">Embedded subtitles</h3>
+            <p data-i18n="f5.d">Keep captions inside the video file.</p>
           </li>
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></div>
-            <h3>Runs in background</h3>
-            <p>A progress notification keeps you posted while you use other apps.</p>
+            <h3 data-i18n="f6.t">Runs in background</h3>
+            <p data-i18n="f6.d">A progress notification keeps you posted while you use other apps.</p>
           </li>
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></div>
-            <h3>History &amp; defaults</h3>
-            <p>Find past downloads, and save your favourite format and quality.</p>
+            <h3 data-i18n="f7.t">History &amp; defaults</h3>
+            <p data-i18n="f7.d">Find past downloads, and save your favourite format and quality.</p>
           </li>
           <li class="card">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
-            <h3>3 languages</h3>
-            <p>English, Kurdî (Kurmancî) and <bdi lang="ar">العربية</bdi>.</p>
+            <h3 data-i18n="f8.t">3 languages</h3>
+            <p data-i18n="f8.d">English, Kurdî (Kurmancî) and <bdi lang="ar">العربية</bdi>.</p>
           </li>
         </ul>
       </div>
@@ -187,27 +228,27 @@
     <section class="section section-alt" id="how" aria-labelledby="how-title">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">How it works</p>
-          <h2 id="how-title">Three taps <span class="lime">from link to file</span></h2>
+          <p class="kicker" data-i18n="how.kicker">How it works</p>
+          <h2 id="how-title" data-i18n="how.title">Three taps <span class="lime">from link to file</span></h2>
         </header>
         <ol class="steps">
           <li class="step">
             <span class="step-n" aria-hidden="true">1</span>
             <div class="ic ic-solid"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></div>
-            <h3>Paste or share a link</h3>
-            <p>Paste a URL into D&#8209;Zelo, or share it from YouTube, TikTok, Instagram or your browser.</p>
+            <h3 data-i18n="s1.t">Paste or share a link</h3>
+            <p data-i18n="s1.d">Paste a URL into D&#8209;Zelo, or share it from YouTube, TikTok, Instagram or your browser.</p>
           </li>
           <li class="step">
             <span class="step-n" aria-hidden="true">2</span>
             <div class="ic ic-solid"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></div>
-            <h3>Pick format &amp; quality</h3>
-            <p>Video or audio, 480p to 4K, with playlist and subtitle options.</p>
+            <h3 data-i18n="s2.t">Pick format &amp; quality</h3>
+            <p data-i18n="s2.d">Video or audio, 480p to 4K, with playlist and subtitle options.</p>
           </li>
           <li class="step">
             <span class="step-n" aria-hidden="true">3</span>
             <div class="ic ic-solid"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></div>
-            <h3>Download</h3>
-            <p>It runs in the background, and the file is saved to your phone.</p>
+            <h3 data-i18n="s3.t">Download</h3>
+            <p data-i18n="s3.d">It runs in the background, and the file is saved to your phone.</p>
           </li>
         </ol>
       </div>
@@ -217,43 +258,43 @@
     <section class="section" id="download" aria-labelledby="download-title">
       <div class="container">
         <header class="section-head">
-          <p class="kicker">Download</p>
-          <h2 id="download-title">Get <span class="lime">D-Zelo</span> <span data-release="version-inline"></span></h2>
-          <p class="section-sub">Pick the file that matches your phone. Not sure? Choose <strong>arm64-v8a</strong>, which fits almost every phone from the last few years.</p>
+          <p class="kicker" data-i18n="dl.kicker">Download</p>
+          <h2 id="download-title" data-i18n="dl.title">Get <span class="lime">D-Zelo</span> <span data-release="version-inline"></span></h2>
+          <p class="section-sub" data-i18n="dl.sub">Pick the file that matches your phone. Not sure? Choose <strong>arm64-v8a</strong>, which fits almost every phone from the last few years.</p>
         </header>
 
         <div class="apk-grid">
           <a class="apk card" data-apk="arm64-v8a" href="https://github.com/Torevar4X/D-zelo/releases/latest/download/D-Zelo-arm64-v8a.apk">
-            <span class="badge">Recommended</span>
+            <span class="badge" data-i18n="js.recommended">Recommended</span>
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div>
-            <h3>arm64-v8a</h3>
-            <p>Most phones (64-bit)</p>
-            <span class="apk-dl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-release="size-arm64-v8a">Download APK</span></span>
+            <h3 dir="ltr">arm64-v8a</h3>
+            <p data-i18n="apk.arm64">Most phones (64-bit)</p>
+            <span class="apk-dl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-release="size-arm64-v8a" data-i18n="js.downloadApk">Download APK</span></span>
           </a>
           <a class="apk card" data-apk="armeabi-v7a" href="https://github.com/Torevar4X/D-zelo/releases/latest/download/D-Zelo-armeabi-v7a.apk">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div>
-            <h3>armeabi-v7a</h3>
-            <p>Older 32-bit phones</p>
-            <span class="apk-dl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-release="size-armeabi-v7a">Download APK</span></span>
+            <h3 dir="ltr">armeabi-v7a</h3>
+            <p data-i18n="apk.v7a">Older 32-bit phones</p>
+            <span class="apk-dl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-release="size-armeabi-v7a" data-i18n="js.downloadApk">Download APK</span></span>
           </a>
           <a class="apk card" data-apk="x86_64" href="https://github.com/Torevar4X/D-zelo/releases/latest/download/D-Zelo-x86_64.apk">
             <div class="ic"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div>
-            <h3>x86_64</h3>
-            <p>Emulators &amp; Chromebooks</p>
-            <span class="apk-dl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-release="size-x86_64">Download APK</span></span>
+            <h3 dir="ltr">x86_64</h3>
+            <p data-i18n="apk.x86">Emulators &amp; Chromebooks</p>
+            <span class="apk-dl"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-release="size-x86_64" data-i18n="js.downloadApk">Download APK</span></span>
           </a>
         </div>
 
         <div class="install card">
-          <h3>Installing the APK</h3>
+          <h3 data-i18n="install.title">Installing the APK</h3>
           <ol class="install-steps">
-            <li>Open the downloaded file from your notifications or the <strong>Downloads</strong> folder.</li>
-            <li>If Android asks, allow your browser to <strong>install unknown apps</strong>.</li>
-            <li>If Play Protect says the app is unrecognised, tap <strong>More details → Install anyway</strong>. This appears because D&#8209;Zelo isn't on Google Play.</li>
+            <li data-i18n="install.s1">Open the downloaded file from your notifications or the <strong>Downloads</strong> folder.</li>
+            <li data-i18n="install.s2">If Android asks, allow your browser to <strong>install unknown apps</strong>.</li>
+            <li data-i18n="install.s3">If Play Protect says the app is unrecognised, tap <strong>More details → Install anyway</strong>. This appears because D&#8209;Zelo isn't on Google Play.</li>
           </ol>
           <p class="install-foot">
             <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
-            <span>Want to verify your file? Compare it with the <a href="https://github.com/Torevar4X/D-zelo/releases/latest/download/SHA256SUMS.txt" rel="noopener">SHA-256 checksums</a>. See <a href="https://github.com/Torevar4X/D-zelo/releases" rel="noopener">all releases and changelogs</a>.</span>
+            <span data-i18n="install.foot">Want to verify your file? Compare it with the <a href="https://github.com/Torevar4X/D-zelo/releases/latest/download/SHA256SUMS.txt" rel="noopener">SHA-256 checksums</a>. See <a href="https://github.com/Torevar4X/D-zelo/releases" rel="noopener">all releases and changelogs</a>.</span>
           </p>
         </div>
       </div>
@@ -263,23 +304,23 @@
     <section class="section section-alt" aria-labelledby="oss-title">
       <div class="container oss">
         <div>
-          <p class="kicker">Open source</p>
-          <h2 id="oss-title">Nothing hidden. <span class="lime">Read every line.</span></h2>
-          <p class="section-sub">D-Zelo is licensed under GPL-3.0. The code is public, every release is built on GitHub straight from that code, and you're free to study, change and share it.</p>
+          <p class="kicker" data-i18n="oss.kicker">Open source</p>
+          <h2 id="oss-title" data-i18n="oss.title">Nothing hidden. <span class="lime">Read every line.</span></h2>
+          <p class="section-sub" data-i18n="oss.sub">D-Zelo is licensed under GPL-3.0. The code is public, every release is built on GitHub straight from that code, and you're free to study, change and share it.</p>
           <div class="cta-row">
             <a class="btn btn-ghost" href="https://github.com/Torevar4X/D-zelo" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>Star on GitHub</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span data-i18n="oss.star">Star on GitHub</span>
             </a>
             <a class="btn btn-ghost" href="https://github.com/Torevar4X/D-zelo/issues" rel="noopener">
-              <span>Report a bug</span>
+              <span data-i18n="oss.bug">Report a bug</span>
             </a>
           </div>
         </div>
         <ul class="oss-list">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>No ads, no analytics.</strong> The app has no tracking libraries.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>No account.</strong> Install it and start downloading.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Transparent releases.</strong> Signed APKs are built by GitHub Actions from the public code.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Built on trusted tools:</strong> yt-dlp and FFmpeg.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="oss.l1"><strong>No ads, no analytics.</strong> The app has no tracking libraries.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="oss.l2"><strong>No account.</strong> Install it and start downloading.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="oss.l3"><strong>Transparent releases.</strong> Signed APKs are built by GitHub Actions from the public code.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="oss.l4"><strong>Built on trusted tools:</strong> yt-dlp and FFmpeg.</span></li>
         </ul>
       </div>
     </section>
@@ -288,37 +329,37 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container narrow">
         <header class="section-head">
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title">Questions, answered</h2>
+          <p class="kicker" data-i18n="faq.kicker">FAQ</p>
+          <h2 id="faq-title" data-i18n="faq.title">Questions, answered</h2>
         </header>
         <div class="faq">
           <details>
-            <summary>Is D-Zelo free?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p>Yes. It's free and open source under the GPL-3.0 license, with no ads, subscriptions or in-app purchases.</p>
+            <summary><span data-i18n="faq.q1">Is D-Zelo free?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p data-i18n="faq.a1">Yes. It's free and open source under the GPL-3.0 license, with no ads, subscriptions or in-app purchases.</p>
           </details>
           <details>
-            <summary>Is it safe to install?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p>All of the source code is public on GitHub, and every APK is built and signed by an automated GitHub workflow from that code. Each release lists SHA-256 checksums so you can verify your download. Only download D-Zelo from this site or the official GitHub releases.</p>
+            <summary><span data-i18n="faq.q2">Is it safe to install?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p data-i18n="faq.a2">All of the source code is public on GitHub, and every APK is built and signed by an automated GitHub workflow from that code. Each release lists SHA-256 checksums so you can verify your download. Only download D-Zelo from this site or the official GitHub releases.</p>
           </details>
           <details>
-            <summary>Why isn't it on Google Play?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p>Google Play's policies don't allow apps that download from YouTube, so D-Zelo is distributed directly as an APK. That's also why Android asks you to allow installing unknown apps.</p>
+            <summary><span data-i18n="faq.q3">Why isn't it on Google Play?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p data-i18n="faq.a3">Google Play's policies don't allow apps that download from YouTube, so D-Zelo is distributed directly as an APK. That's also why Android asks you to allow installing unknown apps.</p>
           </details>
           <details>
-            <summary>Which APK should I download?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p>Choose <strong>arm64-v8a</strong> for almost any phone made in the last several years. Pick <strong>armeabi-v7a</strong> only for older 32-bit phones, and <strong>x86_64</strong> for emulators or x86 Chromebooks. If one won't install, try another.</p>
+            <summary><span data-i18n="faq.q4">Which APK should I download?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p data-i18n="faq.a4">Choose <strong>arm64-v8a</strong> for almost any phone made in the last several years. Pick <strong>armeabi-v7a</strong> only for older 32-bit phones, and <strong>x86_64</strong> for emulators or x86 Chromebooks. If one won't install, try another.</p>
           </details>
           <details>
-            <summary>Is there an iPhone version?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p>No. D-Zelo is Android-only (Android 7.0 or newer).</p>
+            <summary><span data-i18n="faq.q5">Is there an iPhone version?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p data-i18n="faq.a5">No. D-Zelo is Android-only (Android 7.0 or newer).</p>
           </details>
           <details>
-            <summary>How do I update?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p>Download the newest APK from this page and install it over the old one. Your history and settings are kept. Watch the <a href="https://github.com/Torevar4X/D-zelo/releases" rel="noopener">GitHub releases</a> to hear about new versions.</p>
+            <summary><span data-i18n="faq.q6">How do I update?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p data-i18n="faq.a6">Download the newest APK from this page and install it over the old one. Your history and settings are kept. Watch the <a href="https://github.com/Torevar4X/D-zelo/releases" rel="noopener">GitHub releases</a> to hear about new versions.</p>
           </details>
           <details>
-            <summary>Is downloading videos legal?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <p>It depends on the content and where you live. Download only content you own or have permission to save, and follow the terms of the sites you use. D-Zelo is a tool, and you're responsible for how you use it.</p>
+            <summary><span data-i18n="faq.q7">Is downloading videos legal?</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <p data-i18n="faq.a7">It depends on the content and where you live. Download only content you own or have permission to save, and follow the terms of the sites you use. D-Zelo is a tool, and you're responsible for how you use it.</p>
           </details>
         </div>
       </div>
@@ -328,11 +369,11 @@
     <section class="section final" aria-labelledby="final-title">
       <div class="container final-inner">
         <img src="/assets/logo-192.png" width="88" height="88" alt="" loading="lazy">
-        <h2 id="final-title">Ready to download <span class="lime">anything?</span></h2>
-        <p class="section-sub">Free, open source, ad-free. Android 7.0+.</p>
+        <h2 id="final-title" data-i18n="final.title">Ready to download <span class="lime">anything?</span></h2>
+        <p class="section-sub" data-i18n="final.sub">Free, open source, ad-free. Android 7.0+.</p>
         <a class="btn btn-primary btn-lg" data-apk="recommended" href="https://github.com/Torevar4X/D-zelo/releases/latest/download/D-Zelo-arm64-v8a.apk">
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-          <span>Download for Android</span>
+          <span data-i18n="final.cta">Download for Android</span>
         </a>
       </div>
     </section>
@@ -342,10 +383,10 @@
     <div class="container footer-inner">
       <div class="brand">
         <img src="/assets/logo-192.png" width="28" height="28" alt="" loading="lazy">
-        <span><span class="lime">D-</span>Zelo</span>
+        <bdi><span class="lime">D-</span>Zelo</bdi>
       </div>
-      <p>Free software under the <a href="https://github.com/Torevar4X/D-zelo/blob/main/LICENSE" rel="noopener">GPL-3.0</a>. Built with <a href="https://github.com/yt-dlp/yt-dlp" rel="noopener">yt-dlp</a> and <a href="https://ffmpeg.org/" rel="noopener">FFmpeg</a>.</p>
-      <a href="https://github.com/Torevar4X/D-zelo" rel="noopener" class="footer-gh" aria-label="D-Zelo on GitHub">
+      <p data-i18n="footer.text">Free software under the <a href="https://github.com/Torevar4X/D-zelo/blob/main/LICENSE" rel="noopener">GPL-3.0</a>. Built with <a href="https://github.com/yt-dlp/yt-dlp" rel="noopener">yt-dlp</a> and <a href="https://ffmpeg.org/" rel="noopener">FFmpeg</a>.</p>
+      <a href="https://github.com/Torevar4X/D-zelo" rel="noopener" class="footer-gh" aria-label="D-Zelo on GitHub" data-i18n-attr="aria-label:footer.gh">
         <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
       </a>
     </div>

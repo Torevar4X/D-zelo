@@ -13,7 +13,18 @@
 
   const $all = (sel) => Array.from(document.querySelectorAll(sel));
   const setText = (key, text) => $all(`[data-release="${key}"]`).forEach((el) => { el.textContent = text; });
-  const mb = (bytes) => `${(bytes / 1048576).toFixed(0)} MB`;
+  const i18n = window.DZ_I18N || { t: (k, v) => k };
+  const t = i18n.t;
+  const mb = (bytes) => `${(bytes / 1048576).toFixed(0)} ${t("js.mb")}`;
+
+  // Language menu: close on Escape or a click outside
+  const langMenu = document.querySelector(".lang-menu");
+  if (langMenu) {
+    document.addEventListener("click", (e) => { if (!langMenu.contains(e.target)) langMenu.open = false; });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); }
+    });
+  }
 
   // Sticky nav border once the page scrolls
   const nav = document.querySelector(".nav");
@@ -71,7 +82,7 @@
       if (isRec && !badge) {
         const b = document.createElement("span");
         b.className = "badge";
-        b.textContent = "Recommended";
+        b.textContent = t("js.recommended");
         card.prepend(b);
       } else if (!isRec && badge) {
         badge.remove();
@@ -86,27 +97,27 @@
     try {
       release = await loadRelease();
     } catch (_) {
-      setText("version", "Latest version");
+      setText("version", t("js.latest"));
       return; // links already point at /latest/download
     }
 
     const version = release.tag || "";
-    setText("version", version ? `Version ${version.replace(/^v/, "")}` : "Latest version");
+    setText("version", version ? t("js.version", { v: version.replace(/^v/, "") }) : t("js.latest"));
     setText("version-inline", version);
 
     ABIS.forEach((a) => {
       const asset = release.assets[fileFor(a)];
       if (!asset) return;
-      setText(`size-${a}`, `Download · ${mb(asset.size)}`);
+      setText(`size-${a}`, t("js.download", { size: mb(asset.size) }));
       $all(`.apk[data-apk="${a}"]`).forEach((el) => { el.href = asset.url; });
     });
 
     const rec = release.assets[fileFor(abi)];
     if (rec) {
-      setText("size-recommended", `${mb(rec.size)} APK`);
+      setText("size-recommended", t("js.sizeApk", { size: mb(rec.size) }));
       $all('[data-apk="recommended"]').forEach((el) => {
         el.href = rec.url;
-        el.setAttribute("aria-label", `Download D-Zelo ${version} for Android (${abi}, ${mb(rec.size)})`);
+        el.setAttribute("aria-label", t("js.aria", { v: version, abi, size: mb(rec.size) }));
       });
     }
   }
