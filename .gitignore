@@ -34,3 +34,6 @@ New Text Document.txt
 .vercel
 .env*
 !.env.example
+
+# Download website: kept locally and deployed with the Vercel CLI, not in the repo
+/website/
