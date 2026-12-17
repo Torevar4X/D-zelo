@@ -1,0 +1,4 @@
+# Upload only the website to Vercel. The project's Root Directory is "website",
+# so the Android app, keystores and build outputs are never sent.
+/*
+!/website

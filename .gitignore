@@ -29,3 +29,8 @@ keystore.properties
 
 # Local notes
 New Text Document.txt
+
+# Vercel CLI link and local tokens
+.vercel
+.env*
+!.env.example
